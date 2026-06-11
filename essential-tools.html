@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1748ef">
+
+  <title>Essential Tools for Virtual Assistants | Eloiza Mariano Serate</title>
+  <meta name="description" content="Eloiza Mariano Serate's essential tools for virtual assistants, including ClickUp, Make, Hubstaff, Rize, and Gamma.">
+  <meta name="author" content="Eloiza Mariano Serate">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Essential Tools for Virtual Assistants">
+  <meta property="og:description" content="Project management, automation, time tracking, focus, and AI-powered document tools.">
+  <meta property="og:image" content="assets/eloiza.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #1648ef;
+      --blue-deep: #071d78;
+      --teal: #37d6d0;
+      --white: #ffffff;
+      --ink: #071658;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #071a55;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(
+        135deg,
+        #041443 0%,
+        #0a2d7d 34%,
+        #115bb0 68%,
+        #20a6b6 100%
+      );
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      width: min(100%, 675px);
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #8fc0ff url("assets/body-background.png") center top / cover no-repeat;
+      box-shadow: 0 0 54px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero {
+      position: relative;
+      height: 345px;
+      padding: 58px 64px 0;
+      color: var(--white);
+      background: #12379b url("assets/header-background.png") center center / cover no-repeat;
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: 31px;
+      left: 63px;
+      color: var(--teal);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 92px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .hero blockquote {
+      position: relative;
+      z-index: 1;
+      max-width: 550px;
+      margin: 55px auto 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 39px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: 0;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .hero blockquote span {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .portrait {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: -86px;
+      width: 170px;
+      height: 170px;
+      padding: 5px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--white);
+      transform: translateX(-50%);
+      box-shadow: 0 9px 24px rgba(7, 22, 88, 0.18);
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 41%;
+    }
+
+    .content {
+      position: relative;
+      padding: 113px 28px 58px;
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile h1 {
+      margin: 0;
+      color: var(--blue);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .role {
+      margin: 2px 0 18px;
+      color: #050505;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+
+    .social-link:hover {
+      filter: drop-shadow(0 8px 10px rgba(12, 45, 132, 0.18));
+      transform: translateY(-2px);
+    }
+
+    .social-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(35px, 1fr) auto minmax(35px, 1fr);
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading::before,
+    .section-heading::after {
+      height: 3px;
+      content: "";
+      background: linear-gradient(90deg, var(--teal), #0689b8);
+    }
+
+    .section-heading h2 {
+      max-width: 500px;
+      margin: 0;
+      color: var(--blue-deep);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 0.98;
+      text-align: center;
+      letter-spacing: 0;
+    }
+
+    .tool-list {
+      display: grid;
+      width: min(100%, 610px);
+      margin: 0 auto;
+      gap: 14px;
+    }
+
+    .tool-card {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) 30px;
+      align-items: center;
+      min-height: 102px;
+      padding: 10px 16px 10px 14px;
+      border: 3px solid var(--white);
+      border-radius: 16px;
+      color: var(--white);
+      text-decoration: none;
+      background: linear-gradient(105deg, #02020a 0%, #111052 48%, #3632d7 100%);
+      box-shadow: 0 9px 22px rgba(14, 36, 129, 0.13);
+      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+    }
+
+    .tool-card:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 14px 27px rgba(9, 28, 107, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .tool-card:focus-visible,
+    .social-link:focus-visible,
+    .back-button:focus-visible {
+      outline: 4px solid rgba(55, 214, 208, 0.95);
+      outline-offset: 3px;
+    }
+
+    .tool-logo {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 11px;
+      background: var(--white);
+    }
+
+    .tool-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tool-copy {
+      min-width: 0;
+      padding-left: 12px;
+    }
+
+    .tool-name {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .tool-description {
+      display: block;
+      margin-top: 4px;
+      color: var(--teal);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .tool-arrow {
+      color: #31c3ee;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 160ms ease;
+    }
+
+    .tool-card:hover .tool-arrow {
+      transform: translateX(3px);
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 330px);
+      min-height: 58px;
+      margin: 34px auto 0;
+      padding: 10px 22px;
+      border-radius: 999px;
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      background: linear-gradient(90deg, #38d4cf 0%, #0787b7 100%);
+      box-shadow: 0 9px 22px rgba(4, 92, 143, 0.16);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .back-button:hover {
+      box-shadow: 0 13px 26px rgba(4, 92, 143, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .back-arrow {
+      margin-right: 10px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        height: 295px;
+        padding: 45px 29px 0;
+      }
+
+      .quote-mark {
+        top: 25px;
+        left: 29px;
+        font-size: 75px;
+      }
+
+      .hero blockquote {
+        margin-top: 50px;
+        font-size: 31px;
+        line-height: 1;
+      }
+
+      .portrait {
+        bottom: -63px;
+        width: 122px;
+        height: 122px;
+      }
+
+      .content {
+        padding: 83px 18px 42px;
+      }
+
+      .profile h1 {
+        font-size: 25px;
+      }
+
+      .role {
+        margin-bottom: 16px;
+        font-size: 17px;
+      }
+
+      .socials {
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading {
+        grid-template-columns: minmax(20px, 1fr) auto minmax(20px, 1fr);
+        gap: 10px;
+        margin-bottom: 23px;
+      }
+
+      .section-heading::before,
+      .section-heading::after {
+        height: 2px;
+      }
+
+      .section-heading h2 {
+        max-width: 290px;
+        font-size: 24px;
+      }
+
+      .tool-list {
+        width: 100%;
+        gap: 12px;
+      }
+
+      .tool-card {
+        grid-template-columns: 64px minmax(0, 1fr) 20px;
+        min-height: 86px;
+        padding: 8px 10px;
+        border-radius: 13px;
+      }
+
+      .tool-logo {
+        width: 58px;
+        height: 58px;
+        border-radius: 9px;
+      }
+
+      .tool-copy {
+        padding-left: 8px;
+      }
+
+      .tool-name {
+        font-size: 19px;
+      }
+
+      .tool-description {
+        margin-top: 2px;
+        font-size: 12px;
+      }
+
+      .tool-arrow {
+        font-size: 30px;
+      }
+
+      .back-button {
+        width: min(100%, 285px);
+        min-height: 52px;
+        margin-top: 28px;
+        font-size: 17px;
+      }
+    }
+
+    @media (max-width: 365px) {
+      .hero blockquote {
+        font-size: 28px;
+      }
+
+      .content {
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+      .profile h1 {
+        font-size: 23px;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading::before,
+      .section-heading::after {
+        display: none;
+      }
+
+      .section-heading h2 {
+        max-width: none;
+        font-size: 23px;
+      }
+
+      .tool-card {
+        grid-template-columns: 58px minmax(0, 1fr) 18px;
+      }
+
+      .tool-logo {
+        width: 52px;
+        height: 52px;
+      }
+
+      .tool-name {
+        font-size: 17px;
+      }
+
+      .tool-description {
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>
+        We don&rsquo;t just <span>scale</span> businesses.<br>
+        We <span>build</span> them to last.
+      </blockquote>
+
+      <div class="portrait">
+        <img src="assets/eloiza.jpg" alt="Eloiza Mariano Serate smiling">
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="profile" aria-labelledby="eloiza-name">
+        <h1 id="eloiza-name">Eloiza Mariano Serate</h1>
+        <p class="role">Founder &amp; President</p>
+
+        <nav class="socials" aria-label="Eloiza's contact links">
+          <a class="social-link" href="https://www.facebook.com/eloizamserate" target="_blank" rel="noopener noreferrer" aria-label="Eloiza on Facebook">
+            <img src="assets/facebook.png" alt="">
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/eloiza-serate/" target="_blank" rel="noopener noreferrer" aria-label="Eloiza on LinkedIn">
+            <img src="assets/linkedin.png" alt="">
+          </a>
+          <a class="social-link" href="https://wa.me/639159458612" target="_blank" rel="noopener noreferrer" aria-label="Message Eloiza on WhatsApp">
+            <img src="assets/whatsapp.png" alt="">
+          </a>
+          <a class="social-link" href="mailto:eloiza@virtualchampions.ph" aria-label="Email Eloiza">
+            <img src="assets/email.png" alt="">
+          </a>
+        </nav>
+      </section>
+
+      <section aria-labelledby="tools-title">
+        <div class="section-heading">
+          <h2 id="tools-title">ESSENTIAL TOOLS FOR<br>VIRTUAL ASSISTANTS</h2>
+        </div>
+
+        <div class="tool-list">
+          <a class="tool-card" href="https://try.web.clickup.com/1f8aum8fz2gg-tdpvtq" target="_blank" rel="noopener noreferrer">
+            <span class="tool-logo">
+              <img src="assets/clickup.png" alt="ClickUp logo">
+            </span>
+            <span class="tool-copy">
+              <span class="tool-name">ClickUp</span>
+              <span class="tool-description">Project management we live by</span>
+            </span>
+            <span class="tool-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+
+          <a class="tool-card" href="https://www.make.com/en/register?pc=clickupintegration" target="_blank" rel="noopener noreferrer">
+            <span class="tool-logo">
+              <img src="assets/make.png" alt="Make logo">
+            </span>
+            <span class="tool-copy">
+              <span class="tool-name">Make.com</span>
+              <span class="tool-description">Automation without the headache</span>
+            </span>
+            <span class="tool-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+
+          <a class="tool-card" href="https://affiliate.hubstaff.com/hnhp02tw76qr" target="_blank" rel="noopener noreferrer">
+            <span class="tool-logo">
+              <img src="assets/hubstaff.png" alt="Hubstaff logo">
+            </span>
+            <span class="tool-copy">
+              <span class="tool-name">Hubstaff</span>
+              <span class="tool-description">Time tracking for remote teams</span>
+            </span>
+            <span class="tool-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+
+          <a class="tool-card" href="https://rize.io/?via=virtualchampions" target="_blank" rel="noopener noreferrer">
+            <span class="tool-logo">
+              <img src="assets/rize.png" alt="Rize logo">
+            </span>
+            <span class="tool-copy">
+              <span class="tool-name">Rize</span>
+              <span class="tool-description">AI focus &amp; time coaching</span>
+            </span>
+            <span class="tool-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+
+          <a class="tool-card" href="https://gamma.app/signup?r=k6hu60gycwyxm6h" target="_blank" rel="noopener noreferrer">
+            <span class="tool-logo">
+              <img src="assets/gamma.png" alt="Gamma logo">
+            </span>
+            <span class="tool-copy">
+              <span class="tool-name">Gamma.app</span>
+              <span class="tool-description">AI-powered decks &amp; docs</span>
+            </span>
+            <span class="tool-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+        </div>
+
+        <a class="back-button" href="index.html">
+          <span class="back-arrow" aria-hidden="true">&lsaquo;</span>
+          Back to Main Page
+        </a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
